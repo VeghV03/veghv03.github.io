@@ -12,7 +12,9 @@
     <div class="wrap">
       <a class="brand" href="../../">Valentin Végh</a>
       <nav class="site-nav" aria-label="Main navigation">
+        <a href="../../#thesis">Thesis</a>
         <a href="../../#work">Work</a>
+        <a href="../../#research">Research</a>
         <a href="../../#about">About</a>
         <a href="../../resume/Valentin-Vegh-CV.pdf">Resume</a>
         <button id="themeToggle" class="theme-btn" type="button">Dark mode</button>
@@ -26,7 +28,7 @@
         <a class="back-link" href="../../#work">Back to all work</a>
         <h1>AI-Native Website Builder &amp; Creator Payments</h1>
         <p class="cs-lead">
-          Turning an irreversible decentralized publishing stack and an external AI editing agent into one calm browser canvas, backed by a 390+ screen interactive prototype, a working React/TypeScript/MCP proof-of-concept, and a card-to-wallet payment concept.
+          Designing a collaborative browser website builder over irreversible decentralized storage (Ethereum Swarm) and MCP-connected AI agents, where every distributed invariant, role boundary, and manual control holds under adversarial testing.
         </p>
         <dl class="meta-grid">
           <div class="meta-cell">
@@ -38,12 +40,12 @@
             <dd>Solar Punk Ltd, 2025–2026</dd>
           </div>
           <div class="meta-cell">
-            <dt>Deliverables</dt>
-            <dd>390+ screens, React/TS/MCP POC, specs &amp; Jira stories</dd>
+            <dt>Artifacts</dt>
+            <dd>392 boards, React/TS/MCP POC, lane specs, typed contracts</dd>
           </div>
           <div class="meta-cell">
-            <dt>Related proof</dt>
-            <dd><a href="https://github.com/VeghV03/examined-design">examined-design</a></dd>
+            <dt>Verification</dt>
+            <dd>960+ unit tests, 347 link tests, light/dark Playwright walks</dd>
           </div>
         </dl>
       </div>
@@ -52,65 +54,118 @@
     <div class="cs-body">
       <div class="wrap">
         <section class="cs-section">
-          <h2>The problem and the hard constraints</h2>
+          <h2>The philosophical and systems problem</h2>
           <p>
-            Creators and developers needed a straightforward browser tool to build and publish websites on decentralized storage (Ethereum Swarm) without managing servers or domains, while allowing external AI tools (connected over MCP) to draft and edit pages alongside human collaborators. Later in the project, I also proposed and designed a payment system concept so creators could sell paid posts, subscriptions, tips, and digital items directly to readers.
+            Most AI website builders optimize for the first thirty seconds: type a prompt, watch a page materialize, click publish. That pattern collapses completely when two real constraints enter the room. First, Ethereum Swarm is content-addressed decentralized storage where published bytes are permanent; an accidental draft, sample placeholder, or private media upload cannot be quietly pulled from a central server. Second, the product supports live multi-user collaboration over WebRTC alongside external AI agents connected via MCP.
           </p>
           <p>
-            Two constraints made the interaction model unusually demanding. First, publishing on decentralized storage is permanent: if a draft, sample text, or private file goes public by mistake, it cannot be silently deleted. Second, letting an AI agent write directly to a page quickly frustrates users if the agent produces layouts or settings the human cannot inspect, tweak, or undo by hand.
+            Put probabilistic AI generation on top of irreversible storage and peer-to-peer state sync, and every sloppy UX assumption turns into a data-integrity or security bug. Early drafts drowned users in protocol internals ("stamps", feed hashes, manual page locks) while still leaving invisible failure modes open between roles, clocks, and AI drafts.
           </p>
+
+          <div class="invariant-strip">
+            <div class="invariant-box">
+              <div class="invariant-val">13/120 → 0/120</div>
+              <div class="invariant-label">Divergent runs across seeded 4-browser role &amp; sync tests after allow-list and convergence fixes.</div>
+            </div>
+            <div class="invariant-box">
+              <div class="invariant-val">54/58 blocked</div>
+              <div class="invariant-label">Malformed peer page shapes that previously overwrote an owner's draft, closed via forward-compatible shape validation.</div>
+            </div>
+            <div class="invariant-box">
+              <div class="invariant-val">137 mixes fixed</div>
+              <div class="invariant-label">Dithered surface/link color combinations caught below 4.5:1 against the darkest rendered dot and corrected.</div>
+            </div>
+          </div>
         </section>
 
         <section class="cs-section">
-          <h2>Key decisions — what I built and what I deliberately left out</h2>
+          <h2>Trust boundary architecture</h2>
+          <p>
+            The interaction model treats drafting as cheap and publishing as a cryptographic commitment. Both a human editor and an MCP tool (<code>write_draft</code>) write into the same local document schema, while every peer change passes through a single bounded role gate before reaching the canvas or the Publish Door.
+          </p>
+
+          <div class="arch-diagram" aria-label="Architecture flow from drafting to cryptographic publish">
+            <div class="arch-title">Single-seam data &amp; authority flow</div>
+            <div class="arch-flow">
+              <div class="arch-node">
+                <div class="arch-step">01 · DRAFT</div>
+                <div class="arch-name">Human &amp; MCP Agent</div>
+                <div class="arch-desc">Shared block schema with 1:1 manual parity. AI can draft, never publish, spend, or change roles.</div>
+              </div>
+              <div class="arch-node">
+                <div class="arch-step">02 · GATE</div>
+                <div class="arch-name">Allow-List Role Filter</div>
+                <div class="arch-desc"><code>forRole</code> and <code>pageShape.ts</code> strip disallowed fields and malformed shapes from WebRTC and Swarm copies.</div>
+              </div>
+              <div class="arch-node">
+                <div class="arch-step">03 · HOLD</div>
+                <div class="arch-name">Provenance Guard</div>
+                <div class="arch-desc">Library sections and sample pictures carry marks held at the door until genuinely replaced by hand.</div>
+              </div>
+              <div class="arch-node">
+                <div class="arch-step">04 · COMMIT</div>
+                <div class="arch-name">SHA-256 Publish Door</div>
+                <div class="arch-desc">Publishes only the exact reviewed words, paths, and file bytes shown to the human, closing live-state leaks.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="cs-section">
+          <h2>Key decisions: what I built and what I cut</h2>
           <table class="decision-table">
             <thead>
               <tr>
-                <th style="width:22%">Problem</th>
-                <th style="width:39%">What I decided to build</th>
+                <th style="width:22%">Failure class</th>
+                <th style="width:39%">What I designed and specified</th>
                 <th style="width:39%">What I left out (and why)</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>Accidental public leaks</strong></td>
-                <td>One explicit <strong>Publish Door</strong> listing every changed page, image, and live link before a human confirms. Sample placeholder sections are automatically held back until edited.</td>
-                <td><strong>Cut silent auto-publish and AI publish permissions.</strong> The AI agent can draft freely inside the open tab, never publish, spend money, or alter access roles.</td>
+                <td><strong>Irreversible leaks</strong></td>
+                <td>One explicit <strong>Publish Door</strong> bound by SHA-256 to the exact words, address, kind, and file bytes reviewed on screen. Placed library sections carry provenance marks held at the door until edited, and AI tools cannot clear a hold mark by writing placeholder wording back.</td>
+                <td><strong>Cut silent auto-publish and AI publish permissions.</strong> Removing publish, spending, and access-control rights from the MCP agent eliminated an entire class of defensive recovery flows.</td>
               </tr>
               <tr>
-                <td><strong>Protocol jargon &amp; clutter</strong></td>
-                <td>Replaced storage mechanics with plain prepaid time periods and unified the workspace into <strong>one editable canvas</strong> with a Design panel and a Site panel.</td>
-                <td><strong>Cut "stamps", raw hashes, manual page locks, and custom CSS inputs.</strong> Fixed, contrast-checked visual steps keep every site readable on desktop and mobile.</td>
+                <td><strong>Editor parity gap</strong></td>
+                <td>Enforced strict <strong>1:1 manual parity</strong> across 12 ready-made sections and every property <code>write_draft</code> can emit: 2/3/4 columns, cards, swap, 10 crop shapes, Big number headings, labelled lists, and sample pictures.</td>
+                <td><strong>Cut black-box "regenerate page" buttons and raw CSS inputs.</strong> If a user cannot reproduce or fix one section by hand, automation becomes a deskilling trap (Bainbridge's irony) rather than leverage.</td>
               </tr>
               <tr>
-                <td><strong>AI-vs-manual editing gap</strong></td>
-                <td>Designed strict <strong>editor parity</strong>: every column layout, card toggle, crop shape, big-number heading, and preset section an AI tool can write has an identical hand control.</td>
-                <td><strong>Cut black-box "regenerate page" buttons.</strong> When a person can fix one imperfect section directly on the canvas, they trust the AI loop instead of abandoning it.</td>
+                <td><strong>Distributed role &amp; clock bugs</strong></td>
+                <td>Replaced deny-lists with strict per-role allow-lists (<code>ADMIN</code> field set), bounded every WebRTC peer message (catching 2,684 failures on the first gate test), and separated agreement checks from outcome checks so stale copies never erase honest work.</td>
+                <td><strong>Cut manual page locking and naive auto-repairs.</strong> Two automatic conflict-repair attempts each silently lost words under scripted multi-browser tests; keeping both versions visible in History beat silent merging.</td>
               </tr>
               <tr>
-                <td><strong>Creator monetization UX</strong></td>
-                <td>Proposed and designed <strong>Solar Punk Payments</strong>: familiar card checkout for readers (subscriptions, paid posts, tips) routing funds to creator wallets with invisible access gating.</td>
-                <td><strong>Cut mandatory crypto-wallet onboarding for readers.</strong> Readers should never have to learn wallet phrases just to tip a writer or read a paid post.</td>
+                <td><strong>Protocol jargon &amp; monetization</strong></td>
+                <td>Replaced Swarm storage mechanics with plain prepaid time windows in one unified canvas, and proposed <strong>Solar Punk Payments</strong>: familiar card checkout (subscriptions, paid posts, tips, digital items) routing to creator wallets with ACT cryptographic access gating.</td>
+                <td><strong>Cut "stamps", raw hashes, and mandatory crypto wallets for readers.</strong> Readers should never learn recovery phrases just to support a writer or unlock a paid article.</td>
               </tr>
             </tbody>
           </table>
         </section>
 
         <section class="cs-section">
-          <h2>Visual craft, working code, and developer handoff</h2>
-          <ul>
-            <li><strong>Measured visual benchmark:</strong> Studied layout grids, typography scale, spacing, and surface contrast across Linear, Vercel, Resend, and Raycast to build 6 light/dark visual themes and 11 starter sites.</li>
-            <li><strong>Working React, TypeScript &amp; MCP proof-of-concept:</strong> Paired the 390+ screen interactive HTML prototype with a working React/TS POC featuring live multi-user WebRTC editing, MCP drafting tools, and automated Playwright visual walks in both light and dark mode.</li>
-            <li><strong>Single-pass handoff &amp; QA collaboration:</strong> Logged every product choice with decision IDs and updated the prototype, typed service contracts, developer specs, Jira user stories, and QA test paths together so engineering never had to guess edge-case behavior.</li>
-          </ul>
+          <h2>Visual craft, single-pass contracts, and engineering depth</h2>
+          <h3>Measured visual system</h3>
+          <p>
+            Early presets looked generic. I ran a structural measurement study across Linear, Vercel, Resend, and Raycast to distill twelve layout, spacing, and surface rules into 6 near-white and near-black looks (with Paper alone keeping serif headings), a Headline size dial, and 11 starter sites rendered at desktop and 390 px phone widths. For 1-bit dithered imagery, each picture is baked at its exact rendered size and link contrast is verified at 4.5:1 against the darkest dot, catching 137 color mixes that had fallen to 3.5:1.
+          </p>
+
+          <h3>Four-place single-pass discipline</h3>
+          <p>
+            Design drift happens when prototypes, code, and specs evolve on separate schedules. Every product decision in this project was logged with an ID (EP, PP, LE, HS, BZ series) and landed in four places in one pass: ordered Python board patches (392 screens), the React/TypeScript/MCP proof-of-concept (where <code>Editor.tsx</code> was split from 2,105 to 305 lines under a 395-step trace walk), lane specifications, and typed service contracts (<code>widget-services.ts</code>).
+          </p>
+
           <div class="note-box">
-            <strong>Design takeaway:</strong> Designing AI-native software is mostly about drawing the right boundary between fast model drafting and calm human control. Leaving publish permissions and raw CSS out made the whole system easier to learn, test, and trust.
+            <strong>Core lesson:</strong> A review should always ask what <em>class</em> a fault belongs to. When an adversarial review found 15 individual ways live mutable state could slip past the Publish Door, fixing the instances was not enough. Binding every publish to the SHA-256 hash of the reviewed payload and writing one generic "mutate every field" test closed the entire fault class.
           </div>
         </section>
 
         <nav class="cs-pager" aria-label="Case study navigation">
           <a href="../../#work">All work</a>
-          <a href="../examined-design/">Next: Examined Design &amp; File Manager Simplification</a>
+          <a href="../examined-design/">Next: Examined Design &amp; File Manager</a>
         </nav>
       </div>
     </div>

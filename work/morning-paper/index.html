@@ -12,7 +12,9 @@
     <div class="wrap">
       <a class="brand" href="../../">Valentin Végh</a>
       <nav class="site-nav" aria-label="Main navigation">
+        <a href="../../#thesis">Thesis</a>
         <a href="../../#work">Work</a>
+        <a href="../../#research">Research</a>
         <a href="../../#about">About</a>
         <a href="../../resume/Valentin-Vegh-CV.pdf">Resume</a>
         <button id="themeToggle" class="theme-btn" type="button">Dark mode</button>
@@ -26,7 +28,7 @@
         <a class="back-link" href="../../#work">Back to all work</a>
         <h1>Morning Paper &amp; x4r E-Ink System</h1>
         <p class="cs-lead">
-          A finite daily newspaper edited each morning by Claude from trusted newsrooms, remembering what you already read and shipping to both an encrypted phone web app and custom C++ e-ink firmware.
+          A finite daily newspaper edited each morning by Claude from trusted newsrooms, engineered around memory instead of novelty, split zero-knowledge privacy, and custom C++ firmware on a 380 KB RAM e-ink device.
         </p>
         <dl class="meta-grid">
           <div class="meta-cell">
@@ -35,11 +37,11 @@
           </div>
           <div class="meta-cell">
             <dt>Surfaces</dt>
-            <dd>Mobile web app + ESP32-C3 e-ink device</dd>
+            <dd>Encrypted mobile web app + ESP32-C3 e-ink device</dd>
           </div>
           <div class="meta-cell">
             <dt>Stack</dt>
-            <dd>Python, Claude skills, JS/HTML/CSS, C++</dd>
+            <dd>Python, Claude skills, Local Embeddings, JS/CSS, C++</dd>
           </div>
           <div class="meta-cell">
             <dt>Public repos</dt>
@@ -52,27 +54,56 @@
     <div class="cs-body">
       <div class="wrap">
         <section class="cs-section">
-          <h2>The problem</h2>
+          <h2>Against amnesia and infinite feeds</h2>
           <p>
-            Algorithmic feeds never end and treat every story as if you have never read it before. You either re-read yesterday's news or lose the thread when a story develops over weeks. I wanted a calm morning reading product that finishes cleanly, remembers what I already know, respects privacy completely, and uses an LLM as a disciplined editor rather than a noisy content generator.
+            Modern news feeds suffer from two opposite pathologies at once: they never end, and they have no memory. You scroll past fifteen rewrites of the same press release, re-read background you already knew yesterday, and still miss the quiet third-week update that actually changed the story. Most AI news apps make this worse by compressing journalism into generic bullet summaries optimized for dwell time.
+          </p>
+          <p>
+            Morning Paper starts from a different behavioral premise: reading should be finite, state-aware, and private by architecture. Every morning edition knows what you already read, opens with a strict delta ("Since you left"), preserves full primary reporting instead of synthetic summaries, and ends cleanly. On a quiet news day, it ships a thin issue rather than padding slots.
           </p>
 
           <div class="figure-grid">
             <div class="media-well">
               <img class="img-light" src="../../assets/issue-light.png" alt="Morning Paper front page showing Since you left story updates in light mode">
               <img class="img-dark" src="../../assets/issue-dark.png" alt="Morning Paper front page showing Since you left story updates in dark mode">
-              <div class="media-caption">Front page opens with "Since you left" — only what changed in stories you follow.</div>
+              <div class="media-caption">Front page opens with "Since you left": only what materially changed in stories you already follow.</div>
             </div>
             <div class="media-well">
               <img class="img-light" src="../../assets/reader-light.png" alt="Morning Paper article reader view with paragraph highlight and question mark in light mode">
               <img class="img-dark" src="../../assets/reader-dark.png" alt="Morning Paper article reader view with paragraph highlight and question mark in dark mode">
-              <div class="media-caption">Monochrome editorial reading view with paragraph highlights and inline questions answered in the next issue.</div>
+              <div class="media-caption">Monochrome reading view with paragraph highlights and inline questions answered automatically in the next morning's edition.</div>
             </div>
           </div>
         </section>
 
         <section class="cs-section">
-          <h2>Key decisions — product feel, AI restraint, and privacy</h2>
+          <h2>Editorial, privacy, and hardware architecture</h2>
+          <div class="arch-diagram" aria-label="Morning Paper pipeline architecture">
+            <div class="arch-title">Zero-knowledge editorial &amp; delivery pipeline</div>
+            <div class="arch-flow">
+              <div class="arch-node">
+                <div class="arch-step">01 · CLUSTER</div>
+                <div class="arch-name">Cross-Lingual Embeddings</div>
+                <div class="arch-desc">Local embeddings group headlines across languages and count independent newsrooms per story.</div>
+              </div>
+              <div class="arch-node">
+                <div class="arch-step">02 · EDIT</div>
+                <div class="arch-name">Disciplined Claude Skills</div>
+                <div class="arch-desc">Selects one primary article per story, explains selection in plain prose, and keeps hard news free of topic steering.</div>
+              </div>
+              <div class="arch-node">
+                <div class="arch-step">03 · SEAL</div>
+                <div class="arch-name">Client-Side Encryption</div>
+                <div class="arch-desc">Reading history stays encrypted on the reader's devices in a private repo; the cloud writer never holds the key.</div>
+              </div>
+              <div class="arch-node">
+                <div class="arch-step">04 · RENDER</div>
+                <div class="arch-name">Web App &amp; ESP32 E-Ink</div>
+                <div class="arch-desc">Ships simultaneously to an offline-first phone web reader and custom C++ firmware on the Xteink X4 (380 KB RAM).</div>
+              </div>
+            </div>
+          </div>
+
           <table class="decision-table">
             <thead>
               <tr>
@@ -83,24 +114,24 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>Editorial selection</strong></td>
-                <td>Groups headlines across languages using local embeddings, counts independent newsrooms per story, and picks one full primary article per story.</td>
-                <td><strong>Cut filler slots and clickbait steering.</strong> A quiet morning ships a thin issue; the topic learner never steers hard news.</td>
+                <td><strong>Editorial restraint</strong></td>
+                <td>Cross-lingual local clustering ranks stories by independent newsroom coverage, selects one full primary piece per story, and explains each pick with a plain-English provenance line.</td>
+                <td><strong>Cut filler quotas, AI rewrites of full articles, and opaque relevance scores.</strong> A quiet day stays thin, and the personal interest learner is strictly barred from steering hard news.</td>
               </tr>
               <tr>
                 <td><strong>Memory &amp; retention</strong></td>
-                <td>Highlights turn into spaced-repetition review cards (one card after finishing a piece), plus a daily five-letter word game drawn from that issue.</td>
-                <td><strong>Cut streaks, reading counters, and engagement badges.</strong> The "why this piece" line uses plain words instead of scores.</td>
+                <td>Paragraph highlights convert into FSRS spaced-repetition review cards (one calm review card after finishing an article), paired with a daily five-letter word game drawn from that morning's issue.</td>
+                <td><strong>Cut streaks, reading counters, and gamified badges.</strong> Retention should serve comprehension, not trigger guilt loops.</td>
               </tr>
               <tr>
-                <td><strong>Privacy architecture</strong></td>
-                <td>Reading history is encrypted on the reader's own devices in a private GitHub repo; the cloud writer receives only a brief of decisions, never the key.</td>
-                <td><strong>Cut central tracking databases and third-party servers.</strong> No service stores what the reader opened or highlighted.</td>
+                <td><strong>Split privacy model</strong></td>
+                <td>All reading state is encrypted client-side in a private GitHub repo; the cloud editorial pipeline receives only a minimal decision brief without ever seeing raw history or decryption keys.</td>
+                <td><strong>Cut central analytics databases and third-party sync servers.</strong> Privacy is enforced by data topology, not a policy page.</td>
               </tr>
               <tr>
-                <td><strong>E-ink hardware (x4r)</strong></td>
-                <td>Forked C++ firmware for the Xteink X4 (ESP32-C3, 380 KB RAM) with button-only navigation, offline FSRS cards, and programmatic museum-archive cover posters.</td>
-                <td><strong>Cut animations, notifications, and touch clutter.</strong> Built strictly for quiet morning reading on physical buttons and e-ink.</td>
+                <td><strong>Embedded e-ink (x4r)</strong></td>
+                <td>Forked C++ firmware for the Xteink X4 (ESP32-C3, 380 KB RAM, 480×800 e-ink) with physical-button navigation, offline FSRS cards, and programmatic CC0 museum cover posters.</td>
+                <td><strong>Cut animations, push notifications, and touch chrome.</strong> Physical constraints force clear hierarchy and calm pacing.</td>
               </tr>
             </tbody>
           </table>
@@ -108,21 +139,21 @@
           <div class="figure-full media-well">
             <img class="img-light" src="../../assets/screens-light.png" alt="x4r custom e-ink firmware screens showing front page, Science section, and Ideas section in light mode">
             <img class="img-dark" src="../../assets/screens-dark.png" alt="x4r custom e-ink firmware screens showing front page, Science section, and Ideas section in dark mode">
-            <div class="media-caption">Custom x4r e-ink firmware UI: front page, Science section, and Ideas section rendered directly on the Xteink X4.</div>
+            <div class="media-caption">Custom x4r C++ e-ink firmware UI: front page, Science section, and Ideas section rendered directly on the Xteink X4.</div>
           </div>
         </section>
 
         <section class="cs-section">
-          <h2>Engineering &amp; verification</h2>
+          <h2>Verification &amp; programmatic cover art</h2>
           <ul>
-            <li><strong>Cross-platform CI:</strong> Automated test suite running across Ubuntu, macOS, and Windows via GitHub Actions, plus a headless browser walk verifying the mobile reader at 375px in light and dark modes.</li>
-            <li><strong>Programmatic cover design:</strong> Built a Python cover generator combining the lead claim with CC0 museum archive photography (Cleveland Museum of Art, Art Institute of Chicago) rendered for both phone screens and 480×800 e-ink.</li>
+            <li><strong>Cross-platform CI:</strong> Automated test suite running on Ubuntu, macOS, and Windows via GitHub Actions, paired with a headless browser walk verifying the mobile reader at 375 px in light and dark modes.</li>
+            <li><strong>CC0 museum cover generator:</strong> Python layout engine pairing the morning's lead claim with open-access museum archive photography (Cleveland Museum of Art, Art Institute of Chicago) rendered for both phone viewports and 480×800 1-bit e-ink.</li>
           </ul>
         </section>
 
         <nav class="cs-pager" aria-label="Case study navigation">
           <a href="../examined-design/">Previous: Examined Design &amp; File Manager</a>
-          <a href="../brand-and-ai-chat/">Next: Live Site, AI Chat &amp; JS Video Engine</a>
+          <a href="../brand-and-ai-chat/">Next: Live Site, Video Engine &amp; Creative Tools</a>
         </nav>
       </div>
     </div>

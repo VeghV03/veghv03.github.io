@@ -12,7 +12,9 @@
     <div class="wrap">
       <a class="brand" href="../../">Valentin Végh</a>
       <nav class="site-nav" aria-label="Main navigation">
+        <a href="../../#thesis">Thesis</a>
         <a href="../../#work">Work</a>
+        <a href="../../#research">Research</a>
         <a href="../../#about">About</a>
         <a href="../../resume/Valentin-Vegh-CV.pdf">Resume</a>
         <button id="themeToggle" class="theme-btn" type="button">Dark mode</button>
@@ -26,7 +28,7 @@
         <a class="back-link" href="../../#work">Back to all work</a>
         <h1>Examined Design &amp; File Manager Simplification</h1>
         <p class="cs-lead">
-          Simplifying a 456-screen decentralized File Manager into a calmer, keyboard-accessible redesign, and open-sourcing the single-file HTML prototype harness and automated verification checks built while designing with LLMs.
+          Why designing software with language models fails silently unless you treat automated checks as refuters, keep one inspectable contract, and verify rendered pixels rather than trusting model testimony.
         </p>
         <dl class="meta-grid">
           <div class="meta-cell">
@@ -35,11 +37,11 @@
           </div>
           <div class="meta-cell">
             <dt>Scope</dt>
-            <dd>456-screen original + 455-screen redesign</dd>
+            <dd>456-screen original + 455-screen redesign + 7-essay paper</dd>
           </div>
           <div class="meta-cell">
             <dt>Stack</dt>
-            <dd>JavaScript, Python, HTML/CSS, React</dd>
+            <dd>JavaScript, Python, HTML/CSS, Playwright, LaTeX</dd>
           </div>
           <div class="meta-cell">
             <dt>Public repo</dt>
@@ -52,65 +54,90 @@
     <div class="cs-body">
       <div class="wrap">
         <section class="cs-section">
-          <h2>The problem</h2>
+          <h2>The epistemic problem of designing with AI</h2>
           <p>
-            While designing the Swarm Desktop File Manager at Solar Punk Ltd, the prototype grew to 456 screens covering browser download differences, storage limits, failure states, and identity handoffs. As we used Claude heavily to iterate on screens, a deeper design-engineering problem surfaced: the model moved fast, but silently dropped qualifiers, broke hotspot links, and passed contrast checks against declared colors instead of what actually rendered on screen.
+            While leading the Swarm Desktop File Manager prototype at Solar Punk Ltd, the system grew to 456 screens spanning browser-specific download constraints, storage expiry, identity handoffs, and recovery flows. Using Claude Code daily exposed a deeper failure mode than simple hallucinations: the model was fluent, fast, and structurally confident even while quietly dropping edge-case qualifiers, breaking hotspot labels, or certifying contrast ratios from declared CSS variables instead of what actually painted behind a translucent overlay.
           </p>
           <p>
-            That gave me two connected goals: strip unnecessary chrome out of the File Manager so normal Drive and Dropbox users could navigate it cleanly, and turn our verification loop into a lightweight, open-source prototype harness anyone designing with an AI model can run locally.
+            That experience crystallized into <em>Examined Design: Knowing, authorship and trust when you design in the age of AI</em>, a seven-essay monograph organized into four parts (the designer's mind, whose design, the user's mind, and keeping it examined) alongside an MIT-licensed single-file HTML prototype harness. Its central argument draws on Bainbridge's classic work on automation and deskilling: when an AI agent takes over execution and you only skim its summaries, you lose the mental model required to notice when the automation silently drifts.
           </p>
+
+          <div class="invariant-strip">
+            <div class="invariant-box">
+              <div class="invariant-val">4.74:1 → 2.53:1</div>
+              <div class="invariant-label">Declared CSS contrast passed WCAG while rendered pixels behind a translucent veil dropped below readability.</div>
+            </div>
+            <div class="invariant-box">
+              <div class="invariant-val">456 vs. 455</div>
+              <div class="invariant-label">Original File Manager and simplified redesign published side-by-side behind a live toggle for honest comparison.</div>
+            </div>
+            <div class="invariant-box">
+              <div class="invariant-val">1 offline file</div>
+              <div class="invariant-label">Entire prototype, flow graph, dark mode, and decision log compiled into one inspectable HTML contract.</div>
+            </div>
+          </div>
 
           <div class="figure-full media-well">
             <img src="../../assets/viewer.gif" alt="Examined Design interactive HTML prototype viewer showing journey map, single screen with notes, light and dark views, and open work panel">
-            <div class="media-caption">The open-source single-file HTML prototype viewer: flow map, screen notes, light/dark modes, and open decisions in one offline file.</div>
+            <div class="media-caption">The open-source single-file HTML prototype viewer: journey map, hotspots, screen notes, light/dark modes, and open decisions in one offline file.</div>
           </div>
         </section>
 
         <section class="cs-section">
-          <h2>Key decisions — what I changed and what I cut</h2>
+          <h2>Retiring "proof" in favor of refuters</h2>
+          <p>
+            In the first version of the toolkit, I chased an overly ambitious slogan: "screens are compiled, not drawn" to "prove" design quality automatically. Real production work dismantled that claim. During a refactor that was supposed to change nothing visible, every automated walk passed while a same-day screenshot diff caught a removed clipboard fallback hidden behind an async browser permission boundary. Meanwhile, rules without a budget bloated the harness faster than they improved the product.
+          </p>
+          <p>
+            In v2.0 (merged to <code>main</code>), I explicitly retired the generators, the 88-skill library, and the claim of automated proof. What survived is leaner and far more reliable: the single-file prototype's <code>DATA</code> structure as the contract, small patch scripts that fail closed if a link target disappears from its screen, and automated checks framed strictly as Popperian <strong>refuters</strong> that catch mechanical regressions so human attention stays focused on layout, judgment, and copy.
+          </p>
+
+          <div class="figure-full media-well">
+            <img src="../../assets/two-lines.png" alt="Diagram showing two lines of testimony when designing with AI: the model tells the designer, and the designer tells users through the product">
+            <div class="media-caption">Core diagram from the Examined Design essays: upstream (model to designer) and downstream (product to user) share the exact same testimony failures.</div>
+          </div>
+        </section>
+
+        <section class="cs-section">
+          <h2>File Manager simplification: what changed and what stayed out</h2>
           <table class="decision-table">
             <thead>
               <tr>
                 <th style="width:22%">Area</th>
-                <th style="width:39%">What I decided</th>
+                <th style="width:39%">What I designed</th>
                 <th style="width:39%">What I cut (and why)</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td><strong>Navigation chrome</strong></td>
-                <td>Merged the extra icon rail into one clean sidebar and kept data visible without helper text explaining what the data is.</td>
-                <td><strong>Cut duplicate rail navigation, helper labels, and secondary tooltips.</strong> If a layout needs explanatory copy to make sense, the layout needs fixing.</td>
+                <td>Collapsed the redundant secondary icon rail into one clean sidebar so Drive and Dropbox users orient immediately without reading captions.</td>
+                <td><strong>Cut helper text, taglines, and explanatory sub-labels.</strong> If a screen needs a paragraph to explain its own controls, the layout is broken.</td>
               </tr>
               <tr>
-                <td><strong>Keyboard &amp; safety</strong></td>
-                <td>Landed focus straight on the file list; arrow keys move focus without triggering expensive remote previews; destructive confirmations keep focus on Cancel.</td>
-                <td><strong>Cut keyboard shortcuts for irreversible or public actions</strong> and cut "Show in folder" promises browsers cannot honor.</td>
+                <td><strong>Keyboard &amp; browser honesty</strong></td>
+                <td>Landed initial focus straight on the file list; arrow navigation moves selection without firing expensive remote fetches; destructive confirmations default focus to Cancel.</td>
+                <td><strong>Cut shortcuts for irreversible actions and cut fake "Show in folder" promises</strong> that browser sandboxes cannot honor across Safari, Chrome, and Firefox.</td>
               </tr>
               <tr>
-                <td><strong>Side-by-side comparison</strong></td>
-                <td>Published the 455-screen simplified redesign right beside the original prototype behind a live toggle so stakeholders could test both before switching.</td>
-                <td><strong>Cut hand-editing generated HTML files.</strong> Every change runs through a small patch script that refuses to save if a link label is missing from its screen.</td>
+                <td><strong>Live A/B comparison</strong></td>
+                <td>Published the 455-screen simplified redesign right beside the 456-screen original behind an instant toggle so stakeholders judged real flows instead of static slides.</td>
+                <td><strong>Cut direct hand-editing of generated HTML.</strong> Every edit runs through an ordered patch script that refuses to write on missing hotspot labels.</td>
               </tr>
               <tr>
-                <td><strong>Handoff &amp; Jira</strong></td>
-                <td>Built a backlog generator turning journeys, steps, and screen states directly into readable Markdown and Jira CSV stories with exact quoted UI copy.</td>
-                <td><strong>Cut unverified AI "proofs".</strong> Automated checks act as refuters (catching broken links, veil contrast bugs, and drift); a human still signs off visually.</td>
+                <td><strong>Executable handoff</strong></td>
+                <td>Built a backlog emitter compiling journeys, steps, and screen states into structured Markdown and Jira CSV stories with exact quoted UI copy.</td>
+                <td><strong>Cut hand-written specs disconnected from the prototype.</strong> Engineers and QA always read from the same state graph the stakeholder approved.</td>
               </tr>
             </tbody>
           </table>
-
-          <div class="figure-full media-well">
-            <img src="../../assets/two-lines.png" alt="Diagram showing two lines of testimony when designing with AI: the model tells the designer, and the designer tells users through the product">
-            <div class="media-caption">Core diagram from the Examined Design paper: the same failures appear when an AI reports to a designer and when a product reports to a user.</div>
-          </div>
         </section>
 
         <section class="cs-section">
           <h2>Outcome</h2>
           <ul>
-            <li><strong>Open-source MIT toolkit:</strong> Published <code>protolib</code>, automated contrast and link checks, a 15-screen worked demo, and a Jira backlog emitter at <a href="https://github.com/VeghV03/examined-design">github.com/VeghV03/examined-design</a>.</li>
-            <li><strong>Real bugs caught automatically:</strong> Fixture tests caught a contrast bug where declared colors passed at 4.74:1 while rendered text behind a translucent veil actually dropped to 2.53:1.</li>
+            <li><strong>Open-source MIT toolkit:</strong> Published <code>protolib</code>, rendered contrast and hotspot refuters, a 15-screen worked reference prototype, and the Jira CSV emitter at <a href="https://github.com/VeghV03/examined-design">github.com/VeghV03/examined-design</a>.</li>
+            <li><strong>Operational principle:</strong> "A reader that runs beats one that reads." Every review rule in the toolkit now favors executing concrete user flows and comparing rendered pixels over static prose reviews.</li>
           </ul>
         </section>
 

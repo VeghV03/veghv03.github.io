@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Valentin Végh — Product Designer &amp; UX Lead</title>
-  <meta name="description" content="Product Designer and UX Lead in Budapest (CET). Designing AI-native software, interactive prototypes, design systems, and developer-ready specs.">
+  <title>Valentin Végh — Product Designer, UX Lead &amp; Cognitive Science</title>
+  <meta name="description" content="Product Designer and UX Lead in Budapest (CET). Designing verifiable AI-native software, distributed interaction models, and programmable media tools grounded in Cognitive Psychology.">
   <link rel="stylesheet" href="styles.css">
   <script src="theme.js"></script>
 </head>
@@ -13,7 +13,9 @@
     <div class="wrap">
       <a class="brand" href="./">Valentin Végh</a>
       <nav class="site-nav" aria-label="Main navigation">
+        <a href="#thesis">Thesis</a>
         <a href="#work">Work</a>
+        <a href="#research">Research</a>
         <a href="#about">About</a>
         <a href="resume/Valentin-Vegh-CV.pdf">Resume</a>
         <button id="themeToggle" class="theme-btn" type="button">Dark mode</button>
@@ -24,15 +26,47 @@
   <main>
     <section class="hero">
       <div class="wrap">
-        <h1>I design digital products from the first idea to engineering handoff.</h1>
+        <p class="hero-kicker">UX Lead &amp; Product Designer · Cognitive Psychology MA (ELTE) · Budapest (CET)</p>
+        <h1>Designing AI software where people keep authorship and control.</h1>
         <p class="hero-bio">
-          Product Designer and UX Lead at Solar Punk Ltd, based in Budapest (CET). I build interactive prototypes in Figma and code, design interfaces where people steer and verify AI agents, write Jira stories, and collaborate with engineers and QA through release. Also completing my MA in Cognitive Psychology at ELTE.
+          When a language model enters a product, fluency stops being a reliable signal of correctness. I design and build interactive software around that exact problem: strict capability boundaries, manual-control parity, falsifiable prototypes, and verifiable specs from first concept through engineering and QA.
         </p>
         <div class="hero-links">
           <a href="resume/Valentin-Vegh-CV.pdf">Download Resume (PDF)</a>
           <a href="https://github.com/VeghV03">GitHub</a>
           <a href="https://www.linkedin.com/in/valentinvegh/">LinkedIn</a>
           <a href="mailto:valentinvegh0724@gmail.com">valentinvegh0724@gmail.com</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="thesis">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Operating thesis</h2>
+        </div>
+        <div class="thesis-grid">
+          <article class="thesis-card">
+            <div class="thesis-num">01 / EPISTEMOLOGY</div>
+            <h3>Testimony in both directions</h3>
+            <p>
+              Building with AI creates two linked chains of testimony: the model reports to the designer while the product reports to the user. Both fail the same way when fluent prose or declared CSS tokens hide what actually happened on the rendered screen.
+            </p>
+          </article>
+          <article class="thesis-card">
+            <div class="thesis-num">02 / COGNITIVE SCIENCE</div>
+            <h3>Cue utilization without cue validity</h3>
+            <p>
+              Among people, producing a coherent step-by-step explanation requires understanding, so the explanation works as an honest cue. Models explain wrong answers as fluently as right ones, stripping cue validity and forcing the interface itself to carry verification.
+            </p>
+          </article>
+          <article class="thesis-card">
+            <div class="thesis-num">03 / ENGINEERING</div>
+            <h3>Refuters, never proofs</h3>
+            <p>
+              Automated tests, pixel diffs, and schema gates cannot prove a design is good. They act as Popperian refuters that catch broken invariants, allow-list leaks, and rendered contrast drops before a human author inspects the pixels and signs off.
+            </p>
+          </article>
         </div>
       </div>
     </section>
@@ -47,37 +81,37 @@
 
           <article class="work-item">
             <div>
-              <div class="work-meta">Solar Punk Ltd, 2025–2026</div>
+              <div class="work-meta">SOLAR PUNK LTD · 2025–2026 · DISTRIBUTED SYSTEMS &amp; AI UX</div>
               <h3 class="work-title"><a href="work/ai-website-builder/">AI-Native Website Builder &amp; Creator Payments</a></h3>
               <p class="work-summary">
-                Designed a browser website builder where human editors and external AI agents share one canvas on irreversible decentralized storage, alongside proposing and designing a unified card-to-wallet payment system for creators.
+                Designed a browser website builder where humans and MCP-connected AI agents co-edit pages over irreversible decentralized storage (Ethereum Swarm) and live peer-to-peer WebRTC, paired with a card-to-wallet creator payment architecture.
               </p>
               <ul class="work-facts">
-                <li><strong>Scope:</strong> 390+ clickable screens, 6 light/dark themes, 11 starter templates, React/TypeScript/MCP proof-of-concept</li>
-                <li><strong>Core problem:</strong> Letting AI draft fast while keeping every change inspectable, reversible by hand, and impossible to publish by mistake</li>
+                <li><strong>System scope:</strong> 392 patch-scripted screens, React/TypeScript/MCP POC, 960+ unit tests, 347 link tests, light/dark Playwright walks</li>
+                <li><strong>Hard problem:</strong> Enforcing SHA-256 publish binding, per-role allow-lists, and 100% manual editor parity under probabilistic AI edits</li>
               </ul>
               <div class="work-actions">
-                <a href="work/ai-website-builder/">Read case study</a>
+                <a href="work/ai-website-builder/">Read technical case study</a>
               </div>
             </div>
-            <div class="specimen" aria-label="Summary of design constraints and cuts">
-              <div class="specimen-title">What I kept vs. what I cut</div>
+            <div class="specimen" aria-label="Core architectural invariants">
+              <div class="specimen-title">Invariants enforced in design &amp; code</div>
               <div class="specimen-rows">
                 <div class="specimen-row">
-                  <div class="specimen-key">Publishing</div>
-                  <div class="specimen-val"><strong>One explicit Publish Door</strong> showing every changed file; cut silent auto-publish and AI publish rights.</div>
+                  <div class="specimen-key">Publish Door</div>
+                  <div class="specimen-val"><strong>SHA-256 bound</strong> to exact reviewed words, paths, and file bytes; AI agents can draft freely and never publish or spend.</div>
                 </div>
                 <div class="specimen-row">
-                  <div class="specimen-key">AI editing</div>
-                  <div class="specimen-val"><strong>Full manual parity</strong> for every AI block and layout; cut opaque "regenerate page" buttons.</div>
+                  <div class="specimen-key">Editor parity</div>
+                  <div class="specimen-val"><strong>1:1 manual control</strong> for every block property an MCP tool writes; placed templates stay held until human edits clear provenance.</div>
                 </div>
                 <div class="specimen-row">
-                  <div class="specimen-key">Storage UX</div>
-                  <div class="specimen-val"><strong>Plain prepaid time windows</strong>; cut all protocol jargon ("stamps", hashes, manual locks).</div>
+                  <div class="specimen-key">Peer security</div>
+                  <div class="specimen-val"><strong>Allow-list role isolation</strong> over WebRTC sync; seeded 4-browser runs cut state divergence from 13/120 to 0/120.</div>
                 </div>
                 <div class="specimen-row">
                   <div class="specimen-key">Payments</div>
-                  <div class="specimen-val"><strong>Familiar card checkout</strong> for readers; cut mandatory wallet setup before paying a creator.</div>
+                  <div class="specimen-val"><strong>Card-to-wallet checkout</strong> with cryptographic ACT access gating so readers pay without touching crypto wallets.</div>
                 </div>
               </div>
             </div>
@@ -85,39 +119,39 @@
 
           <article class="work-item">
             <div>
-              <div class="work-meta">Solar Punk Ltd &amp; Open Source, 2025–2026</div>
+              <div class="work-meta">SOLAR PUNK LTD &amp; OPEN SOURCE · 2025–2026 · VERIFICATION &amp; SIMPLIFICATION</div>
               <h3 class="work-title"><a href="work/examined-design/">Examined Design &amp; File Manager Simplification</a></h3>
               <p class="work-summary">
-                Built a 456-screen decentralized File Manager prototype, created a simpler redesign for side-by-side comparison, and open-sourced the single-file HTML prototype harness and automated verification method that grew out of designing with LLMs.
+                Built a 456-screen decentralized File Manager prototype, created a calmer 455-screen redesign behind a live comparison toggle, and open-sourced the methodology, seven-essay monograph, and single-file HTML verification harness born from designing with LLMs.
               </p>
               <ul class="work-facts">
-                <li><strong>Scope:</strong> 456-screen original + 455-screen simplified redesign, keyboard &amp; WCAG 2.2 audits, open-source Python/JS harness</li>
-                <li><strong>Core problem:</strong> Catching silent AI regressions, broken links, and unreadable contrast before developers build from a prototype</li>
+                <li><strong>Methodological shift:</strong> Retired "compile screens to prove correctness"; kept patch scripts and pixel diffs as falsifiers against model drift</li>
+                <li><strong>Real refutations:</strong> Caught translucent veil contrast dropping from 4.74:1 declared CSS to 2.53:1 rendered pixels, plus a silently dropped clipboard fallback</li>
               </ul>
               <div class="work-actions">
-                <a href="work/examined-design/">Read case study</a>
+                <a href="work/examined-design/">Read technical case study</a>
                 <a href="https://github.com/VeghV03/examined-design">GitHub repo</a>
               </div>
             </div>
             <div class="media-well">
               <img src="assets/viewer.gif" alt="Examined Design single-file interactive prototype viewer switching between flow map, screen notes, light and dark modes, and open work">
-              <div class="media-caption">The open-source single-file HTML prototype viewer (flow map, hotspots, dark mode, and open decisions).</div>
+              <div class="media-caption">Single-file offline HTML prototype viewer (<code>DATA</code> as contract): flow map, hotspots, light/dark modes, and open decision log.</div>
             </div>
           </article>
 
           <article class="work-item">
             <div>
-              <div class="work-meta">Open Source Personal Software, 2026</div>
+              <div class="work-meta">OPEN SOURCE PERSONAL SOFTWARE · 2026 · FINITE MEDIA &amp; EMBEDDED SYSTEMS</div>
               <h3 class="work-title"><a href="work/morning-paper/">Morning Paper &amp; x4r E-Ink System</a></h3>
               <p class="work-summary">
-                An autonomous daily newspaper edited each morning by Claude from trusted outlets, remembering what you already read so every issue starts with what actually changed. Ships to a private mobile web app and custom C++ e-ink firmware.
+                An autonomous daily newspaper edited each morning by Claude from trusted newsrooms, tracking reading state so every edition opens with what actually changed. Ships to a client-side encrypted mobile web app and custom C++ e-ink firmware.
               </p>
               <ul class="work-facts">
-                <li><strong>Scope:</strong> Structured Claude editorial prompt skills, cross-lingual story grouping, private mobile web reader, C++ ESP32 firmware</li>
-                <li><strong>Core problem:</strong> Designing a calm, finite reading product with zero infinite scroll and end-to-end private reading history</li>
+                <li><strong>Editorial &amp; privacy:</strong> Local cross-lingual embeddings, zero filler slots, split zero-knowledge encryption where the cloud writer never holds the key</li>
+                <li><strong>Hardware target:</strong> Custom C++ firmware on ESP32-C3 (380 KB RAM, 480×800 e-ink) running offline FSRS review cards and CC0 museum cover posters</li>
               </ul>
               <div class="work-actions">
-                <a href="work/morning-paper/">Read case study</a>
+                <a href="work/morning-paper/">Read technical case study</a>
                 <a href="https://github.com/VeghV03/morning-paper">GitHub repo</a>
                 <a href="https://github.com/VeghV03/x4r">x4r firmware</a>
               </div>
@@ -125,44 +159,44 @@
             <div class="media-well">
               <img class="img-light" src="assets/issue-light.png" alt="Morning Paper mobile interface in light mode showing Since you left story updates">
               <img class="img-dark" src="assets/issue-dark.png" alt="Morning Paper mobile interface in dark mode showing Since you left story updates">
-              <div class="media-caption">Morning Paper mobile reader (switches automatically with light and dark mode).</div>
+              <div class="media-caption">Morning Paper mobile reader (switches automatically with light and dark mode). Zero infinite scroll, zero streak counters.</div>
             </div>
           </article>
 
           <article class="work-item">
             <div>
-              <div class="work-meta">Solar Punk Ltd &amp; Independent, 2024–2026</div>
-              <h3 class="work-title"><a href="work/brand-and-ai-chat/">Live Website, AI Chat Flow &amp; Code-Driven Video Engine</a></h3>
+              <div class="work-meta">SOLAR PUNK LTD &amp; INDEPENDENT · 2024–2026 · PROGRAMMABLE MEDIA &amp; CREATIVE TOOLS</div>
+              <h3 class="work-title"><a href="work/brand-and-ai-chat/">Live AI Chat Flow, Programmable Video Engine &amp; Creative Tools</a></h3>
               <p class="work-summary">
-                Designed and deployed Solar Punk's live site and an AI chat flow that helps visitors shape product ideas and book meetings, alongside a JavaScript (Remotion) video pipeline, a personal AI creative studio, and a Next.js news reader.
+                Deployed Solar Punk's live website and conversational AI ideation harness, engineered a deterministic Remotion + Python video pipeline with rendered-DOM legibility audits, built a local human-AI design studio (<code>site-harness</code>), and shipped full-stack web apps.
               </p>
               <ul class="work-facts">
-                <li><strong>Shipped work:</strong> Live site + AI lead tool, 8+ English product videos in JavaScript/Python, Next.js/Convex/Clerk web reader</li>
-                <li><strong>Core problem:</strong> Turning complex infrastructure into clear interactive experiences and repeatable creative pipelines</li>
+                <li><strong>Media engineering:</strong> Solved 43 ms Remotion AAC drift via ffmpeg muxing, replaced 8 s/still motion blur at 0.9 s/still, built 36 px post-zoom text audit</li>
+                <li><strong>Personal &amp; client builds:</strong> <code>site-harness</code> (41 local fonts, 1-bit dither, Rust CLI filters), <strong>Life OS</strong> (11-screen Apple prototype, 0-Fix 200% zoom), <strong>LátóTér Reader</strong></li>
               </ul>
               <div class="work-actions">
-                <a href="work/brand-and-ai-chat/">Read case study</a>
+                <a href="work/brand-and-ai-chat/">Read technical case study</a>
                 <a href="https://solarpunkbuzz.eth.limo">Visit live site</a>
               </div>
             </div>
-            <div class="specimen" aria-label="Live artifacts and links">
-              <div class="specimen-title">Live links &amp; shipped artifacts</div>
+            <div class="specimen" aria-label="Live artifacts and technical proof">
+              <div class="specimen-title">Shipped systems &amp; live proof</div>
               <div class="specimen-rows">
                 <div class="specimen-row">
                   <div class="specimen-key">Live site</div>
-                  <div class="specimen-val"><a href="https://solarpunkbuzz.eth.limo">solarpunkbuzz.eth.limo</a> — company website + visitor AI ideation and meeting-booking chat flow.</div>
+                  <div class="specimen-val"><a href="https://solarpunkbuzz.eth.limo">solarpunkbuzz.eth.limo</a>: company site plus conversational AI flow mapping visitor ideas to real infrastructure and booking.</div>
                 </div>
                 <div class="specimen-row">
-                  <div class="specimen-key">JS videos</div>
-                  <div class="specimen-val">Remotion &amp; Python pipeline (8+ English films): <a href="https://lnkd.in/p/d364epbC">Example 1</a>, <a href="https://lnkd.in/p/dtJ2265Y">Example 2</a>, <a href="https://lnkd.in/p/d3dfHrVy">Example 3</a>.</div>
+                  <div class="specimen-key">Video engine</div>
+                  <div class="specimen-val">Remotion 4 + Python + ffmpeg pipeline (8+ English films, −14 LUFS): <a href="https://lnkd.in/p/d364epbC">Film 1</a>, <a href="https://lnkd.in/p/dtJ2265Y">Film 2</a>, <a href="https://lnkd.in/p/d3dfHrVy">Film 3</a>.</div>
                 </div>
                 <div class="specimen-row">
-                  <div class="specimen-key">Creative &amp; OS</div>
-                  <div class="specimen-val"><strong>site-harness</strong> (AI-human design studio) &amp; <strong>Life OS</strong> (11-screen iPhone/Mac multi-surface behavioral app prototype with 0-Fix accessibility checks).</div>
+                  <div class="specimen-key">site-harness</div>
+                  <div class="specimen-val">Single-JSON browser &amp; CLI studio (<code>state → show → op → render → inspect PNG</code>) with Rust <code>photocraft-cli</code> and Apple Vision cut-outs.</div>
                 </div>
                 <div class="specimen-row">
-                  <div class="specimen-key">Web reader</div>
-                  <div class="specimen-val"><strong>LátóTér Reader</strong> — Next.js, Convex, and Clerk web app deployed on Firebase App Hosting with CI/CD.</div>
+                  <div class="specimen-key">Life OS / Web</div>
+                  <div class="specimen-val"><strong>Life OS</strong> (11-screen iPhone/Mac behavioral prototype) &amp; <strong>LátóTér Reader</strong> (Next.js, Convex, Clerk, Firebase App Hosting CI).</div>
                 </div>
               </div>
             </div>
@@ -172,21 +206,48 @@
       </div>
     </section>
 
+    <section class="section" id="research">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Research, writing &amp; speaking</h2>
+        </div>
+        <div class="research-grid">
+          <article class="research-card">
+            <div class="research-meta">MA THESIS · ELTE COGNITIVE PSYCHOLOGY (2025–2027 EXP.)</div>
+            <h3>Confidence Without Accuracy</h3>
+            <p>
+              Experimental study in cognitive science examining cue utilization and cue validity under AI advice. Separates the <strong>cue effect</strong> (deferring because a fluent explanation is present) from the <strong>content effect</strong> (checking whether the logic holds), and tests whether surface fluency takes over on harder problems where checking breaks down.
+            </p>
+            <p>
+              Grounded in Sperber's <em>guru effect</em> and Weisberg's <em>seductive allure</em>, modeled with frequentist mixed-effects regression in R (<code>lme4</code>), alongside a companion applied thesis auditing an open-science <em>Confidence Elicitation Protocol</em>.
+            </p>
+          </article>
+          <article class="research-card">
+            <div class="research-meta">ESSAY MONOGRAPH &amp; PUBLIC TALK · 2026</div>
+            <h3>Examined Design &amp; Designing AI Behavior</h3>
+            <p>
+              Seven essays in four parts (<em>The designer's mind, Whose design, The user's mind, Keeping it examined</em>) analyzing authorship, Bainbridge's deskilling trap, and verification budgets when designing software with coding agents.
+            </p>
+            <p>
+              Presented in English at Budapest University of Technology and Economics (BME / CryptoMondays Budapest, April 2026): <em>"Beyond Prompting: Why Designing AI Behavior is the Ultimate Competitive Moat."</em>
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="about">
       <div class="wrap">
         <div class="section-head">
-          <h2>How I work &amp; background</h2>
+          <h2>Background &amp; stack</h2>
         </div>
         <div class="two-col">
           <div class="prose">
             <p>
-              I join projects early, often when the problem is still rough or when I am proposing the product concept myself. I work directly in Figma and code to test how an interaction actually feels, write Jira user stories and clear specs, and stay close to developers and QA through release.
+              I join products at their roughest moment, before the architecture or interaction model exists, and stay through working prototypes, typed contracts, Jira stories, engineering handoff, and QA collaboration. My goal on every system is Occam's razor: no abstraction, label, or mode survives unless it buys something concrete for the user.
             </p>
             <p>
-              Alongside product design, I am finishing my MA in Cognitive Psychology at ELTE (expected June 2027), where my thesis studies how confident AI explanations shift human judgment when the model is right versus wrong. That research keeps my design work focused on one goal: making complex tools clear enough that people stay in control.
-            </p>
-            <p>
-              In April 2026 I gave an English talk at BME CryptoMondays Budapest titled <em>"Beyond Prompting: Why Designing AI Behavior is the Ultimate Competitive Moat."</em>
+              My Cognitive Psychology MA training at ELTE shapes how I build software. Good AI UX relies on behavioral realism rather than prompt cleverness: understanding where human scrutiny fatigues, how defaults bias choice, and where explicit friction protects agency.
             </p>
           </div>
           <div class="info-list">
@@ -195,8 +256,8 @@
               <p>UX Lead &amp; Product Designer at Solar Punk Ltd (Mar 2025 – Present). Independent Product Designer &amp; Creative Technologist since Jul 2024.</p>
             </div>
             <div class="info-block">
-              <h3>Tools &amp; stack</h3>
-              <p>Figma, HTML/CSS, React, Next.js, TypeScript, JavaScript, Node.js, Python, SQLite, Convex, Firebase, Remotion, Playwright, GitHub Actions, Claude Code, MCP, Jira.</p>
+              <h3>Technical stack</h3>
+              <p>Figma, HTML/CSS, React, Next.js, TypeScript, JavaScript, Node.js, Python, SQLite, Convex, Clerk, Firebase, Remotion, ffmpeg, Playwright, GitHub Actions, Claude Code, MCP, C++ (ESP32), R (<code>lme4</code>), Jira.</p>
             </div>
             <div class="info-block">
               <h3>Education</h3>

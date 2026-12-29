@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Live Website, AI Chat Flow &amp; Code-Driven Video Engine — Valentin Végh</title>
+  <title>Live AI Chat Flow, Programmable Video Engine &amp; Creative Tools — Valentin Végh</title>
   <link rel="stylesheet" href="../../styles.css">
   <script src="../../theme.js"></script>
 </head>
@@ -12,7 +12,9 @@
     <div class="wrap">
       <a class="brand" href="../../">Valentin Végh</a>
       <nav class="site-nav" aria-label="Main navigation">
+        <a href="../../#thesis">Thesis</a>
         <a href="../../#work">Work</a>
+        <a href="../../#research">Research</a>
         <a href="../../#about">About</a>
         <a href="../../resume/Valentin-Vegh-CV.pdf">Resume</a>
         <button id="themeToggle" class="theme-btn" type="button">Dark mode</button>
@@ -24,9 +26,9 @@
     <div class="cs-hero">
       <div class="wrap">
         <a class="back-link" href="../../#work">Back to all work</a>
-        <h1>Live Website, AI Chat Flow &amp; Code-Driven Video Engine</h1>
+        <h1>Live AI Chat Flow, Programmable Video Engine &amp; Creative Tools</h1>
         <p class="cs-lead">
-          Shipping live public software, interactive AI lead flows, and programmable visual/video pipelines that turn complex technical products into clear stories.
+          Treating marketing software, motion graphics, and personal design studios as deterministic engineering systems with rendered-pixel checks, measured audio-visual specs, and zero black-box handoffs.
         </p>
         <dl class="meta-grid">
           <div class="meta-cell">
@@ -39,11 +41,11 @@
           </div>
           <div class="meta-cell">
             <dt>Stack</dt>
-            <dd>JavaScript (Remotion), Python, Next.js, Convex, Clerk, Firebase</dd>
+            <dd>Remotion, Python, ffmpeg, Rust CLIs, Next.js, Convex, Clerk</dd>
           </div>
           <div class="meta-cell">
-            <dt>Video samples</dt>
-            <dd><a href="https://lnkd.in/p/d364epbC">Ex. 1</a>, <a href="https://lnkd.in/p/dtJ2265Y">Ex. 2</a>, <a href="https://lnkd.in/p/d3dfHrVy">Ex. 3</a></dd>
+            <dt>Published films</dt>
+            <dd><a href="https://lnkd.in/p/d364epbC">Film 1</a>, <a href="https://lnkd.in/p/dtJ2265Y">Film 2</a>, <a href="https://lnkd.in/p/d3dfHrVy">Film 3</a></dd>
           </div>
         </dl>
       </div>
@@ -52,44 +54,62 @@
     <div class="cs-body">
       <div class="wrap">
         <section class="cs-section">
-          <h2>1. Live company website &amp; conversational AI chat flow</h2>
+          <h2>1. Live company website &amp; conversational AI ideation flow</h2>
           <p>
-            I designed and deployed Solar Punk's live website (<a href="https://solarpunkbuzz.eth.limo">solarpunkbuzz.eth.limo</a>) together with an interactive AI chat flow built for prospective partners and founders. Instead of asking visitors to read dense protocol docs and fill out a generic contact form, the chat flow helps them shape their product idea in plain conversation, shows whether and how Solar Punk's existing solutions and infrastructure fit, and guides interested visitors straight to booking a meeting.
+            Infrastructure companies usually force visitors to decode protocol documentation before figuring out whether the stack fits their product. When designing and deploying Solar Punk's live site (<a href="https://solarpunkbuzz.eth.limo">solarpunkbuzz.eth.limo</a>), I replaced the standard brochure-plus-contact-form funnel with an interactive AI chat harness. Visitors describe a rough idea in plain English, the flow helps shape it and explains specifically whether and how Solar Punk's existing solutions and infrastructure fit, and interested founders move straight into booking a meeting.
           </p>
         </section>
 
         <section class="cs-section">
-          <h2>2. Code-driven JavaScript (Remotion) &amp; Python video engine</h2>
+          <h2>2. Deterministic JavaScript (Remotion) &amp; Python video engine</h2>
           <p>
-            Traditional motion-design workflows were too slow to explain fast-moving software launches consistently across X and LinkedIn. I built a repeatable JavaScript (Remotion) and Python production pipeline that turns structured briefs and voice timelines into finished 60-to-90-second English product films with strict brand typography, custom visual effects (1-bit dither, halftone screenprint treatments, archival match-cuts), word-level transcription timing, and broadcast loudness normalization.
+            Explaining technical software clearly on X and LinkedIn usually breaks down into slow one-off motion edits with drifting typography and uneven audio. I engineered a reusable Remotion 4 + Python + ffmpeg film engine where picture, narration clock, visual treatments, and quality gates live in code, producing 8+ English product films.
           </p>
+
+          <div class="invariant-strip">
+            <div class="invariant-box">
+              <div class="invariant-val">43 ms → 0 ms</div>
+              <div class="invariant-label">Eliminated Remotion's native AAC audio lag by rendering <code>FilmSilent</code> and muxing mastered WAV via ffmpeg.</div>
+            </div>
+            <div class="invariant-box">
+              <div class="invariant-val">8.0 s → 0.9 s</div>
+              <div class="invariant-label">Replaced Remotion's banding <code>CameraMotionBlur</code> with custom <code>MotionBlur</code> and <code>camblur</code> per still.</div>
+            </div>
+            <div class="invariant-box">
+              <div class="invariant-val">−14 LUFS / 36 px</div>
+              <div class="invariant-label">Automated broadcast loudness (<code>ebur128</code>, peak &lt; −1 dBTP) and post-zoom rendered text legibility checks.</div>
+            </div>
+          </div>
+
           <ul>
             <li><strong>Published examples:</strong> <a href="https://lnkd.in/p/d364epbC">Explainer film 1 (LinkedIn)</a>, <a href="https://lnkd.in/p/dtJ2265Y">Explainer film 2 (LinkedIn)</a>, <a href="https://lnkd.in/p/d3dfHrVy">Explainer film 3 (LinkedIn)</a>.</li>
-            <li><strong>Why code instead of one-off edits:</strong> Every visual rule, phone-legibility floor (390px readability check), and audio sync check lives in reusable templates and scripts, cutting iteration time from days to hours while keeping quality consistent across 8+ films.</li>
+            <li><strong>Post-zoom DOM text audit:</strong> Built <code>audit.tsx</code> and <code>sweep.py</code> to measure every text node in the rendered frame <em>after</em> camera zoom (unlike string-only layout utilities), flagging text clipped across consecutive stills or dropping below the 36 px phone floor.</li>
+            <li><strong>Programmatic archival match-cuts:</strong> Built <code>matchcut.py</code> and <code>&lt;MatchCut&gt;</code> over CC0 open-access museum APIs (the Met, Cleveland Museum of Art, Art Institute of Chicago) to anchor-lock 2-to-3-frame archival cuts (~10% qualification yield across 600–1,000 fetched works).</li>
+            <li><strong>Deliberate rejection of bloat:</strong> Audited 14 external animation libraries and rejected live-clock tweeners and WebGL wrappers because Remotion renders frame-by-frame deterministically via <code>interpolate</code> and <code>spring</code>; all fonts ship locally as files with <code>textRendering="geometricPrecision"</code>.</li>
           </ul>
         </section>
 
         <section class="cs-section">
-          <h2>3. Personal creative studio (site-harness) &amp; full-stack reader (LátóTér)</h2>
+          <h2>3. Creative tooling (site-harness), behavioral systems (Life OS) &amp; web shipping</h2>
           <table class="decision-table">
             <thead>
               <tr>
-                <th style="width:28%">Build</th>
-                <th style="width:72%">What it does and why I built it</th>
+                <th style="width:26%">System</th>
+                <th style="width:74%">Architecture, constraints, and why I built it</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>site-harness</strong><br>Browser &amp; CLI studio</td>
-                <td>A personal code-based creative canvas where a human designer and an AI agent co-edit layouts, 41 bundled font families, 1-bit dithering, screenprint inks, motion loops, and clickable UX screens from one shared design file — rendering every change to PNG so both human and agent judge the real pixels.</td>
+                <td><strong>site-harness</strong><br>Local human-AI design studio</td>
+                <td>One JSON design document (<code>design/&lt;name&gt;.design.json</code>) with one writer (the dev server) shared across a browser studio and CLI. Every agent edit follows a closed verification loop (<code>state → show → op → render → inspect PNG</code>) so both designer and agent judge real pixels. Includes 41 bundled OFL-1.1 font families, 1-bit dither layers, 2-to-5-ink screenprint halftones, headless Rust <code>photocraft-cli</code> filters, Apple Vision subject lift, and Lottie export, with zero image-generation models or external font CDNs.</td>
               </tr>
               <tr>
-                <td><strong>Life OS</strong><br>iPhone, Widgets, Mac Menu Bar &amp; Desktop</td>
-                <td>An 11-screen personal behavioral app designed across four Apple surfaces in <code>site-harness</code> Studio: Bad vs. Ideal goal tiers, a Swap-to-Add capacity gate to prevent overcommitting, an arithmetic unlock gate for social-media blocking, per-task proof feeds, local Wi-Fi sync, and Katamari-inspired 3D weekly objects — passing automated 200%-text-zoom and contrast checks at 0 Fix.</td>
+                <td><strong>Life OS</strong><br>11-screen Apple multi-surface prototype</td>
+                <td>Personal behavioral system designed across iPhone, Widgets, Mac Menu Bar, and Desktop inside <code>site-harness</code> Studio. Grounds habit architecture in cognitive constraints rather than willpower: Bad vs. Ideal goal tiers, a <em>Swap-to-Add</em> capacity gate preventing overcommitment, an arithmetic unlock friction gate for social-media blocking, per-task proof feeds, local Wi-Fi sync, and passing automated 200%-text-zoom and contrast checks at 0 Fix.</td>
               </tr>
               <tr>
-                <td><strong>LátóTér Reader</strong><br>Next.js, Convex, Clerk, Firebase</td>
-                <td>Built and shipped a full-stack Hungarian news reader web application on Firebase App Hosting with a Convex backend deployed via GitHub Actions CI, Clerk authentication, and a companion automated Remotion social video and carousel pipeline with explicit quality gates.</td>
+                <td><strong>LátóTér Reader</strong><br>Full-stack web app &amp; media pipeline</td>
+                <td>Built and shipped a full-stack Hungarian news reader on Next.js, Convex, and Clerk deployed via Firebase App Hosting and GitHub Actions CI, paired with an automated Remotion social video and carousel pipeline governed by strict visual-look gates.</td>
               </tr>
             </tbody>
           </table>
