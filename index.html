@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Valentin Végh — Product Designer &amp; UX Lead</title>
+  <meta name="description" content="Product Designer and UX Lead in Budapest (CET). Designing AI-native software, interactive prototypes, design systems, and developer-ready specs.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="theme.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./">Valentin Végh</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="resume/Valentin-Vegh-CV.pdf">Resume</a>
+        <button id="themeToggle" class="theme-btn" type="button">Dark mode</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <h1>I design digital products from the first idea to engineering handoff.</h1>
+        <p class="hero-bio">
+          Product Designer and UX Lead at Solar Punk Ltd, based in Budapest (CET). I build interactive prototypes in Figma and code, design interfaces where people steer and verify AI agents, write Jira stories, and collaborate with engineers and QA through release. Also completing my MA in Cognitive Psychology at ELTE.
+        </p>
+        <div class="hero-links">
+          <a href="resume/Valentin-Vegh-CV.pdf">Download Resume (PDF)</a>
+          <a href="https://github.com/VeghV03">GitHub</a>
+          <a href="https://www.linkedin.com/in/valentinvegh/">LinkedIn</a>
+          <a href="mailto:valentinvegh0724@gmail.com">valentinvegh0724@gmail.com</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="work">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Selected case studies</h2>
+        </div>
+
+        <div class="work-list">
+
+          <article class="work-item">
+            <div>
+              <div class="work-meta">Solar Punk Ltd, 2025–2026</div>
+              <h3 class="work-title"><a href="work/ai-website-builder/">AI-Native Website Builder &amp; Creator Payments</a></h3>
+              <p class="work-summary">
+                Designed a browser website builder where human editors and external AI agents share one canvas on irreversible decentralized storage, alongside proposing and designing a unified card-to-wallet payment system for creators.
+              </p>
+              <ul class="work-facts">
+                <li><strong>Scope:</strong> 390+ clickable screens, 6 light/dark themes, 11 starter templates, React/TypeScript/MCP proof-of-concept</li>
+                <li><strong>Core problem:</strong> Letting AI draft fast while keeping every change inspectable, reversible by hand, and impossible to publish by mistake</li>
+              </ul>
+              <div class="work-actions">
+                <a href="work/ai-website-builder/">Read case study</a>
+              </div>
+            </div>
+            <div class="specimen" aria-label="Summary of design constraints and cuts">
+              <div class="specimen-title">What I kept vs. what I cut</div>
+              <div class="specimen-rows">
+                <div class="specimen-row">
+                  <div class="specimen-key">Publishing</div>
+                  <div class="specimen-val"><strong>One explicit Publish Door</strong> showing every changed file; cut silent auto-publish and AI publish rights.</div>
+                </div>
+                <div class="specimen-row">
+                  <div class="specimen-key">AI editing</div>
+                  <div class="specimen-val"><strong>Full manual parity</strong> for every AI block and layout; cut opaque "regenerate page" buttons.</div>
+                </div>
+                <div class="specimen-row">
+                  <div class="specimen-key">Storage UX</div>
+                  <div class="specimen-val"><strong>Plain prepaid time windows</strong>; cut all protocol jargon ("stamps", hashes, manual locks).</div>
+                </div>
+                <div class="specimen-row">
+                  <div class="specimen-key">Payments</div>
+                  <div class="specimen-val"><strong>Familiar card checkout</strong> for readers; cut mandatory wallet setup before paying a creator.</div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="work-item">
+            <div>
+              <div class="work-meta">Solar Punk Ltd &amp; Open Source, 2025–2026</div>
+              <h3 class="work-title"><a href="work/examined-design/">Examined Design &amp; File Manager Simplification</a></h3>
+              <p class="work-summary">
+                Built a 456-screen decentralized File Manager prototype, created a simpler redesign for side-by-side comparison, and open-sourced the single-file HTML prototype harness and automated verification method that grew out of designing with LLMs.
+              </p>
+              <ul class="work-facts">
+                <li><strong>Scope:</strong> 456-screen original + 455-screen simplified redesign, keyboard &amp; WCAG 2.2 audits, open-source Python/JS harness</li>
+                <li><strong>Core problem:</strong> Catching silent AI regressions, broken links, and unreadable contrast before developers build from a prototype</li>
+              </ul>
+              <div class="work-actions">
+                <a href="work/examined-design/">Read case study</a>
+                <a href="https://github.com/VeghV03/examined-design">GitHub repo</a>
+              </div>
+            </div>
+            <div class="media-well">
+              <img src="assets/viewer.gif" alt="Examined Design single-file interactive prototype viewer switching between flow map, screen notes, light and dark modes, and open work">
+              <div class="media-caption">The open-source single-file HTML prototype viewer (flow map, hotspots, dark mode, and open decisions).</div>
+            </div>
+          </article>
+
+          <article class="work-item">
+            <div>
+              <div class="work-meta">Open Source Personal Software, 2026</div>
+              <h3 class="work-title"><a href="work/morning-paper/">Morning Paper &amp; x4r E-Ink System</a></h3>
+              <p class="work-summary">
+                An autonomous daily newspaper edited each morning by Claude from trusted outlets, remembering what you already read so every issue starts with what actually changed. Ships to a private mobile web app and custom C++ e-ink firmware.
+              </p>
+              <ul class="work-facts">
+                <li><strong>Scope:</strong> Structured Claude editorial prompt skills, cross-lingual story grouping, private mobile web reader, C++ ESP32 firmware</li>
+                <li><strong>Core problem:</strong> Designing a calm, finite reading product with zero infinite scroll and end-to-end private reading history</li>
+              </ul>
+              <div class="work-actions">
+                <a href="work/morning-paper/">Read case study</a>
+                <a href="https://github.com/VeghV03/morning-paper">GitHub repo</a>
+                <a href="https://github.com/VeghV03/x4r">x4r firmware</a>
+              </div>
+            </div>
+            <div class="media-well">
+              <img class="img-light" src="assets/issue-light.png" alt="Morning Paper mobile interface in light mode showing Since you left story updates">
+              <img class="img-dark" src="assets/issue-dark.png" alt="Morning Paper mobile interface in dark mode showing Since you left story updates">
+              <div class="media-caption">Morning Paper mobile reader (switches automatically with light and dark mode).</div>
+            </div>
+          </article>
+
+          <article class="work-item">
+            <div>
+              <div class="work-meta">Solar Punk Ltd &amp; Independent, 2024–2026</div>
+              <h3 class="work-title"><a href="work/brand-and-ai-chat/">Live Website, AI Chat Flow &amp; Code-Driven Video Engine</a></h3>
+              <p class="work-summary">
+                Designed and deployed Solar Punk's live site and an AI chat flow that helps visitors shape product ideas and book meetings, alongside a JavaScript (Remotion) video pipeline, a personal AI creative studio, and a Next.js news reader.
+              </p>
+              <ul class="work-facts">
+                <li><strong>Shipped work:</strong> Live site + AI lead tool, 8+ English product videos in JavaScript/Python, Next.js/Convex/Clerk web reader</li>
+                <li><strong>Core problem:</strong> Turning complex infrastructure into clear interactive experiences and repeatable creative pipelines</li>
+              </ul>
+              <div class="work-actions">
+                <a href="work/brand-and-ai-chat/">Read case study</a>
+                <a href="https://solarpunkbuzz.eth.limo">Visit live site</a>
+              </div>
+            </div>
+            <div class="specimen" aria-label="Live artifacts and links">
+              <div class="specimen-title">Live links &amp; shipped artifacts</div>
+              <div class="specimen-rows">
+                <div class="specimen-row">
+                  <div class="specimen-key">Live site</div>
+                  <div class="specimen-val"><a href="https://solarpunkbuzz.eth.limo">solarpunkbuzz.eth.limo</a> — company website + visitor AI ideation and meeting-booking chat flow.</div>
+                </div>
+                <div class="specimen-row">
+                  <div class="specimen-key">JS videos</div>
+                  <div class="specimen-val">Remotion &amp; Python pipeline (8+ English films): <a href="https://lnkd.in/p/d364epbC">Example 1</a>, <a href="https://lnkd.in/p/dtJ2265Y">Example 2</a>, <a href="https://lnkd.in/p/d3dfHrVy">Example 3</a>.</div>
+                </div>
+                <div class="specimen-row">
+                  <div class="specimen-key">Creative &amp; OS</div>
+                  <div class="specimen-val"><strong>site-harness</strong> (AI-human design studio) &amp; <strong>Life OS</strong> (11-screen iPhone/Mac multi-surface behavioral app prototype with 0-Fix accessibility checks).</div>
+                </div>
+                <div class="specimen-row">
+                  <div class="specimen-key">Web reader</div>
+                  <div class="specimen-val"><strong>LátóTér Reader</strong> — Next.js, Convex, and Clerk web app deployed on Firebase App Hosting with CI/CD.</div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>How I work &amp; background</h2>
+        </div>
+        <div class="two-col">
+          <div class="prose">
+            <p>
+              I join projects early, often when the problem is still rough or when I am proposing the product concept myself. I work directly in Figma and code to test how an interaction actually feels, write Jira user stories and clear specs, and stay close to developers and QA through release.
+            </p>
+            <p>
+              Alongside product design, I am finishing my MA in Cognitive Psychology at ELTE (expected June 2027), where my thesis studies how confident AI explanations shift human judgment when the model is right versus wrong. That research keeps my design work focused on one goal: making complex tools clear enough that people stay in control.
+            </p>
+            <p>
+              In April 2026 I gave an English talk at BME CryptoMondays Budapest titled <em>"Beyond Prompting: Why Designing AI Behavior is the Ultimate Competitive Moat."</em>
+            </p>
+          </div>
+          <div class="info-list">
+            <div class="info-block">
+              <h3>Current role</h3>
+              <p>UX Lead &amp; Product Designer at Solar Punk Ltd (Mar 2025 – Present). Independent Product Designer &amp; Creative Technologist since Jul 2024.</p>
+            </div>
+            <div class="info-block">
+              <h3>Tools &amp; stack</h3>
+              <p>Figma, HTML/CSS, React, Next.js, TypeScript, JavaScript, Node.js, Python, SQLite, Convex, Firebase, Remotion, Playwright, GitHub Actions, Claude Code, MCP, Jira.</p>
+            </div>
+            <div class="info-block">
+              <h3>Education</h3>
+              <p>MA Cognitive Psychology (Cognitive Neuroscience minor), ELTE (2025–2027 exp.)<br>BA Psychology, ELTE (2022–2025)</p>
+            </div>
+            <div class="info-block">
+              <h3>Location &amp; languages</h3>
+              <p>Budapest, Hungary (EU Remote, CET). English (C2), German (B2), Hungarian (Native).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>Valentin Végh, Budapest (CET)</div>
+      <div class="footer-links">
+        <a href="resume/Valentin-Vegh-CV.pdf">Resume PDF</a>
+        <a href="https://github.com/VeghV03">GitHub</a>
+        <a href="https://www.linkedin.com/in/valentinvegh/">LinkedIn</a>
+        <a href="mailto:valentinvegh0724@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

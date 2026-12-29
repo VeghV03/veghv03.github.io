@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Morning Paper &amp; x4r E-Ink System — Valentin Végh</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <script src="../../theme.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../../">Valentin Végh</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="../../#work">Work</a>
+        <a href="../../#about">About</a>
+        <a href="../../resume/Valentin-Vegh-CV.pdf">Resume</a>
+        <button id="themeToggle" class="theme-btn" type="button">Dark mode</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="cs-hero">
+      <div class="wrap">
+        <a class="back-link" href="../../#work">Back to all work</a>
+        <h1>Morning Paper &amp; x4r E-Ink System</h1>
+        <p class="cs-lead">
+          A finite daily newspaper edited each morning by Claude from trusted newsrooms, remembering what you already read and shipping to both an encrypted phone web app and custom C++ e-ink firmware.
+        </p>
+        <dl class="meta-grid">
+          <div class="meta-cell">
+            <dt>Role</dt>
+            <dd>Creator, Designer &amp; Developer</dd>
+          </div>
+          <div class="meta-cell">
+            <dt>Surfaces</dt>
+            <dd>Mobile web app + ESP32-C3 e-ink device</dd>
+          </div>
+          <div class="meta-cell">
+            <dt>Stack</dt>
+            <dd>Python, Claude skills, JS/HTML/CSS, C++</dd>
+          </div>
+          <div class="meta-cell">
+            <dt>Public repos</dt>
+            <dd><a href="https://github.com/VeghV03/morning-paper">morning-paper</a>, <a href="https://github.com/VeghV03/x4r">x4r</a></dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="cs-body">
+      <div class="wrap">
+        <section class="cs-section">
+          <h2>The problem</h2>
+          <p>
+            Algorithmic feeds never end and treat every story as if you have never read it before. You either re-read yesterday's news or lose the thread when a story develops over weeks. I wanted a calm morning reading product that finishes cleanly, remembers what I already know, respects privacy completely, and uses an LLM as a disciplined editor rather than a noisy content generator.
+          </p>
+
+          <div class="figure-grid">
+            <div class="media-well">
+              <img class="img-light" src="../../assets/issue-light.png" alt="Morning Paper front page showing Since you left story updates in light mode">
+              <img class="img-dark" src="../../assets/issue-dark.png" alt="Morning Paper front page showing Since you left story updates in dark mode">
+              <div class="media-caption">Front page opens with "Since you left" — only what changed in stories you follow.</div>
+            </div>
+            <div class="media-well">
+              <img class="img-light" src="../../assets/reader-light.png" alt="Morning Paper article reader view with paragraph highlight and question mark in light mode">
+              <img class="img-dark" src="../../assets/reader-dark.png" alt="Morning Paper article reader view with paragraph highlight and question mark in dark mode">
+              <div class="media-caption">Monochrome editorial reading view with paragraph highlights and inline questions answered in the next issue.</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="cs-section">
+          <h2>Key decisions — product feel, AI restraint, and privacy</h2>
+          <table class="decision-table">
+            <thead>
+              <tr>
+                <th style="width:22%">Dimension</th>
+                <th style="width:39%">What I built</th>
+                <th style="width:39%">What I left out (and why)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Editorial selection</strong></td>
+                <td>Groups headlines across languages using local embeddings, counts independent newsrooms per story, and picks one full primary article per story.</td>
+                <td><strong>Cut filler slots and clickbait steering.</strong> A quiet morning ships a thin issue; the topic learner never steers hard news.</td>
+              </tr>
+              <tr>
+                <td><strong>Memory &amp; retention</strong></td>
+                <td>Highlights turn into spaced-repetition review cards (one card after finishing a piece), plus a daily five-letter word game drawn from that issue.</td>
+                <td><strong>Cut streaks, reading counters, and engagement badges.</strong> The "why this piece" line uses plain words instead of scores.</td>
+              </tr>
+              <tr>
+                <td><strong>Privacy architecture</strong></td>
+                <td>Reading history is encrypted on the reader's own devices in a private GitHub repo; the cloud writer receives only a brief of decisions, never the key.</td>
+                <td><strong>Cut central tracking databases and third-party servers.</strong> No service stores what the reader opened or highlighted.</td>
+              </tr>
+              <tr>
+                <td><strong>E-ink hardware (x4r)</strong></td>
+                <td>Forked C++ firmware for the Xteink X4 (ESP32-C3, 380 KB RAM) with button-only navigation, offline FSRS cards, and programmatic museum-archive cover posters.</td>
+                <td><strong>Cut animations, notifications, and touch clutter.</strong> Built strictly for quiet morning reading on physical buttons and e-ink.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="figure-full media-well">
+            <img class="img-light" src="../../assets/screens-light.png" alt="x4r custom e-ink firmware screens showing front page, Science section, and Ideas section in light mode">
+            <img class="img-dark" src="../../assets/screens-dark.png" alt="x4r custom e-ink firmware screens showing front page, Science section, and Ideas section in dark mode">
+            <div class="media-caption">Custom x4r e-ink firmware UI: front page, Science section, and Ideas section rendered directly on the Xteink X4.</div>
+          </div>
+        </section>
+
+        <section class="cs-section">
+          <h2>Engineering &amp; verification</h2>
+          <ul>
+            <li><strong>Cross-platform CI:</strong> Automated test suite running across Ubuntu, macOS, and Windows via GitHub Actions, plus a headless browser walk verifying the mobile reader at 375px in light and dark modes.</li>
+            <li><strong>Programmatic cover design:</strong> Built a Python cover generator combining the lead claim with CC0 museum archive photography (Cleveland Museum of Art, Art Institute of Chicago) rendered for both phone screens and 480×800 e-ink.</li>
+          </ul>
+        </section>
+
+        <nav class="cs-pager" aria-label="Case study navigation">
+          <a href="../examined-design/">Previous: Examined Design &amp; File Manager</a>
+          <a href="../brand-and-ai-chat/">Next: Live Site, AI Chat &amp; JS Video Engine</a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>Valentin Végh, Budapest (CET)</div>
+      <div class="footer-links">
+        <a href="../../resume/Valentin-Vegh-CV.pdf">Resume PDF</a>
+        <a href="https://github.com/VeghV03">GitHub</a>
+        <a href="https://www.linkedin.com/in/valentinvegh/">LinkedIn</a>
+        <a href="mailto:valentinvegh0724@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

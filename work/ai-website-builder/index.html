@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI-Native Website Builder &amp; Creator Payments — Valentin Végh</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <script src="../../theme.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../../">Valentin Végh</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="../../#work">Work</a>
+        <a href="../../#about">About</a>
+        <a href="../../resume/Valentin-Vegh-CV.pdf">Resume</a>
+        <button id="themeToggle" class="theme-btn" type="button">Dark mode</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="cs-hero">
+      <div class="wrap">
+        <a class="back-link" href="../../#work">Back to all work</a>
+        <h1>AI-Native Website Builder &amp; Creator Payments</h1>
+        <p class="cs-lead">
+          Turning an irreversible decentralized publishing stack and an external AI editing agent into one calm browser canvas, backed by a 390+ screen interactive prototype, a working React/TypeScript/MCP proof-of-concept, and a card-to-wallet payment concept.
+        </p>
+        <dl class="meta-grid">
+          <div class="meta-cell">
+            <dt>Role</dt>
+            <dd>UX Lead &amp; Product Designer</dd>
+          </div>
+          <div class="meta-cell">
+            <dt>Organization</dt>
+            <dd>Solar Punk Ltd, 2025–2026</dd>
+          </div>
+          <div class="meta-cell">
+            <dt>Deliverables</dt>
+            <dd>390+ screens, React/TS/MCP POC, specs &amp; Jira stories</dd>
+          </div>
+          <div class="meta-cell">
+            <dt>Related proof</dt>
+            <dd><a href="https://github.com/VeghV03/examined-design">examined-design</a></dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="cs-body">
+      <div class="wrap">
+        <section class="cs-section">
+          <h2>The problem and the hard constraints</h2>
+          <p>
+            Creators and developers needed a straightforward browser tool to build and publish websites on decentralized storage (Ethereum Swarm) without managing servers or domains, while allowing external AI tools (connected over MCP) to draft and edit pages alongside human collaborators. Later in the project, I also proposed and designed a payment system concept so creators could sell paid posts, subscriptions, tips, and digital items directly to readers.
+          </p>
+          <p>
+            Two constraints made the interaction model unusually demanding. First, publishing on decentralized storage is permanent: if a draft, sample text, or private file goes public by mistake, it cannot be silently deleted. Second, letting an AI agent write directly to a page quickly frustrates users if the agent produces layouts or settings the human cannot inspect, tweak, or undo by hand.
+          </p>
+        </section>
+
+        <section class="cs-section">
+          <h2>Key decisions — what I built and what I deliberately left out</h2>
+          <table class="decision-table">
+            <thead>
+              <tr>
+                <th style="width:22%">Problem</th>
+                <th style="width:39%">What I decided to build</th>
+                <th style="width:39%">What I left out (and why)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Accidental public leaks</strong></td>
+                <td>One explicit <strong>Publish Door</strong> listing every changed page, image, and live link before a human confirms. Sample placeholder sections are automatically held back until edited.</td>
+                <td><strong>Cut silent auto-publish and AI publish permissions.</strong> The AI agent can draft freely inside the open tab, never publish, spend money, or alter access roles.</td>
+              </tr>
+              <tr>
+                <td><strong>Protocol jargon &amp; clutter</strong></td>
+                <td>Replaced storage mechanics with plain prepaid time periods and unified the workspace into <strong>one editable canvas</strong> with a Design panel and a Site panel.</td>
+                <td><strong>Cut "stamps", raw hashes, manual page locks, and custom CSS inputs.</strong> Fixed, contrast-checked visual steps keep every site readable on desktop and mobile.</td>
+              </tr>
+              <tr>
+                <td><strong>AI-vs-manual editing gap</strong></td>
+                <td>Designed strict <strong>editor parity</strong>: every column layout, card toggle, crop shape, big-number heading, and preset section an AI tool can write has an identical hand control.</td>
+                <td><strong>Cut black-box "regenerate page" buttons.</strong> When a person can fix one imperfect section directly on the canvas, they trust the AI loop instead of abandoning it.</td>
+              </tr>
+              <tr>
+                <td><strong>Creator monetization UX</strong></td>
+                <td>Proposed and designed <strong>Solar Punk Payments</strong>: familiar card checkout for readers (subscriptions, paid posts, tips) routing funds to creator wallets with invisible access gating.</td>
+                <td><strong>Cut mandatory crypto-wallet onboarding for readers.</strong> Readers should never have to learn wallet phrases just to tip a writer or read a paid post.</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="cs-section">
+          <h2>Visual craft, working code, and developer handoff</h2>
+          <ul>
+            <li><strong>Measured visual benchmark:</strong> Studied layout grids, typography scale, spacing, and surface contrast across Linear, Vercel, Resend, and Raycast to build 6 light/dark visual themes and 11 starter sites.</li>
+            <li><strong>Working React, TypeScript &amp; MCP proof-of-concept:</strong> Paired the 390+ screen interactive HTML prototype with a working React/TS POC featuring live multi-user WebRTC editing, MCP drafting tools, and automated Playwright visual walks in both light and dark mode.</li>
+            <li><strong>Single-pass handoff &amp; QA collaboration:</strong> Logged every product choice with decision IDs and updated the prototype, typed service contracts, developer specs, Jira user stories, and QA test paths together so engineering never had to guess edge-case behavior.</li>
+          </ul>
+          <div class="note-box">
+            <strong>Design takeaway:</strong> Designing AI-native software is mostly about drawing the right boundary between fast model drafting and calm human control. Leaving publish permissions and raw CSS out made the whole system easier to learn, test, and trust.
+          </div>
+        </section>
+
+        <nav class="cs-pager" aria-label="Case study navigation">
+          <a href="../../#work">All work</a>
+          <a href="../examined-design/">Next: Examined Design &amp; File Manager Simplification</a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>Valentin Végh, Budapest (CET)</div>
+      <div class="footer-links">
+        <a href="../../resume/Valentin-Vegh-CV.pdf">Resume PDF</a>
+        <a href="https://github.com/VeghV03">GitHub</a>
+        <a href="https://www.linkedin.com/in/valentinvegh/">LinkedIn</a>
+        <a href="mailto:valentinvegh0724@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

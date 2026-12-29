@@ -1,0 +1,619 @@
+:root {
+  --bg: #ffffff;
+  --surface: #f6f7f9;
+  --ink: #111317;
+  --ink-2: #3a404d;
+  --muted: #666e7d;
+  --rule: #e3e6ec;
+  --rule-strong: #111317;
+  --link: #0b57d0;
+  --link-hover: #0842a0;
+  --focus: #0b57d0;
+  --sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Inter", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --max: 960px;
+  --prose: 65ch;
+}
+
+[data-theme="dark"] {
+  --bg: #0e1014;
+  --surface: #161920;
+  --ink: #f1f3f7;
+  --ink-2: #c5cbd6;
+  --muted: #8b93a3;
+  --rule: #252a35;
+  --rule-strong: #f1f3f7;
+  --link: #7ca8ff;
+  --link-hover: #a6c4ff;
+  --focus: #7ca8ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--link-hover);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.wrap {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* Header */
+.site-header {
+  border-bottom: 1px solid var(--rule);
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  z-index: 20;
+}
+
+.site-header .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  height: 60px;
+}
+
+.brand {
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: -0.015em;
+}
+
+.brand:hover {
+  color: var(--ink);
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  font-size: 14px;
+}
+
+.site-nav a {
+  color: var(--ink-2);
+  text-decoration: none;
+}
+
+.site-nav a:hover {
+  color: var(--ink);
+}
+
+.theme-btn {
+  appearance: none;
+  background: transparent;
+  border: 1px solid var(--rule);
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 13px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.theme-btn:hover {
+  border-color: var(--ink-2);
+  color: var(--ink);
+}
+
+/* Home Hero */
+.hero {
+  padding: 76px 0 64px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.hero h1 {
+  margin: 0 0 22px;
+  font-size: clamp(32px, 4.8vw, 48px);
+  font-weight: 600;
+  letter-spacing: -0.032em;
+  line-height: 1.1;
+  max-width: 19ch;
+}
+
+.hero-bio {
+  margin: 0 0 26px;
+  max-width: 58ch;
+  font-size: 17px;
+  line-height: 1.58;
+  color: var(--ink-2);
+}
+
+.hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  font-size: 14.5px;
+  font-weight: 500;
+}
+
+/* Section blocks */
+.section {
+  padding: 56px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.section:last-of-type {
+  border-bottom: none;
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.section-head h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: -0.005em;
+}
+
+/* Case Study Index List */
+.work-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.work-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 36px;
+  align-items: start;
+  padding: 36px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.work-item:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+.work-item:last-child {
+  padding-bottom: 0;
+}
+
+.work-meta {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.work-title {
+  margin: 0 0 12px;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.22;
+}
+
+.work-title a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.work-title a:hover {
+  color: var(--link);
+}
+
+.work-summary {
+  margin: 0 0 16px;
+  color: var(--ink-2);
+  font-size: 15.5px;
+  line-height: 1.56;
+  max-width: 48ch;
+}
+
+.work-facts {
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.work-facts strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.work-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-size: 14.5px;
+  font-weight: 500;
+}
+
+/* Media Frames */
+.media-well {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 16px;
+  overflow: hidden;
+}
+
+.media-well img {
+  border-radius: 4px;
+  border: 1px solid var(--rule);
+  width: 100%;
+}
+
+.media-caption {
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+/* Clean Structural Specimen (for NDA-safe case studies) */
+.specimen {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.specimen-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.specimen-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.specimen-row {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 12px;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.specimen-key {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.specimen-val {
+  color: var(--ink-2);
+}
+
+.specimen-val strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* About / Background Strip */
+.two-col {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 48px;
+}
+
+.prose p {
+  margin: 0 0 16px;
+  max-width: var(--prose);
+  color: var(--ink-2);
+  font-size: 16px;
+  line-height: 1.62;
+}
+
+.prose p:last-child {
+  margin-bottom: 0;
+}
+
+.info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.info-block h3 {
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.info-block p {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--ink-2);
+  line-height: 1.55;
+}
+
+/* Case Study Detail Page */
+.cs-hero {
+  padding: 52px 0 36px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.back-link {
+  display: inline-block;
+  font-size: 14px;
+  color: var(--muted);
+  text-decoration: none;
+  margin-bottom: 24px;
+}
+
+.back-link:hover {
+  color: var(--ink);
+}
+
+.cs-hero h1 {
+  margin: 0 0 16px;
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.14;
+  max-width: 24ch;
+}
+
+.cs-lead {
+  margin: 0 0 32px;
+  max-width: 60ch;
+  font-size: 17px;
+  line-height: 1.58;
+  color: var(--ink-2);
+}
+
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+}
+
+.meta-cell dt {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.meta-cell dd {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+.cs-body {
+  padding: 48px 0 24px;
+}
+
+.cs-section {
+  margin-bottom: 48px;
+}
+
+.cs-section h2 {
+  margin: 0 0 14px;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.cs-section p {
+  margin: 0 0 16px;
+  max-width: var(--prose);
+  font-size: 16px;
+  line-height: 1.64;
+  color: var(--ink-2);
+}
+
+.cs-section ul {
+  margin: 0 0 18px;
+  padding-left: 20px;
+  max-width: var(--prose);
+}
+
+.cs-section li {
+  margin-bottom: 10px;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.cs-section li strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Decision Table */
+.decision-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0 24px;
+  font-size: 14.5px;
+  line-height: 1.52;
+}
+
+.decision-table th,
+.decision-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 14px 16px;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.decision-table th {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--surface);
+}
+
+.decision-table td strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.figure-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin: 24px 0;
+}
+
+.figure-full {
+  margin: 24px 0;
+}
+
+.note-box {
+  background: var(--surface);
+  border-left: 3px solid var(--rule-strong);
+  padding: 18px 20px;
+  max-width: var(--prose);
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.note-box strong {
+  color: var(--ink);
+}
+
+/* Case Study Footer Pager */
+.cs-pager {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 28px 0;
+  border-top: 1px solid var(--rule);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.cs-pager a {
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.cs-pager a:hover {
+  color: var(--link);
+}
+
+/* Site Footer */
+.site-footer {
+  border-top: 1px solid var(--rule);
+  padding: 36px 0 48px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.site-footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.footer-links a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: var(--ink);
+}
+
+/* Theme-switched images */
+.img-dark { display: none; }
+[data-theme="dark"] .img-light { display: none; }
+[data-theme="dark"] .img-dark { display: block; }
+
+@media (max-width: 780px) {
+  .wrap { padding: 0 20px; }
+  .hero { padding: 52px 0 44px; }
+  .work-item,
+  .two-col,
+  .figure-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .meta-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .decision-table thead { display: none; }
+  .decision-table tr {
+    display: block;
+    border-top: 1px solid var(--rule);
+    padding: 12px 0;
+  }
+  .decision-table td {
+    display: block;
+    border: none;
+    padding: 4px 0;
+  }
+  .site-nav { gap: 14px; font-size: 13.5px; }
+}
